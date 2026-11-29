@@ -7,8 +7,9 @@ def criar_estado():
         "livros_por_pagina": 6,
         "item_selecionado": None, # Guarda o indice do livro no JSON
         "voltar_Rec": Rectangle(50, 380, 120, 40),
-        "ant_Rec": Rectangle(300, 380, 100, 40),
-        "prox_Rec": Rectangle(420, 380, 100, 40),
+        "editar_Rec": Rectangle(510, 380, 120, 40),
+        "ant_Rec": Rectangle(280, 380, 100, 40),
+        "prox_Rec": Rectangle(390, 380, 100, 40),
         "remover_Rec": Rectangle(650, 380, 120, 40)
     }
 
@@ -53,6 +54,9 @@ def update_listar(state):
                 if state["pagina"] > 0 and len(banco.listar()) <= (state["pagina"] * state["livros_por_pagina"]):
                     state["pagina"] -= 1
 
+            if check_collision_point_rec(mouse_pos, state["editar_Rec"]):
+                return "editar", state["item_selecionado"]
+
     return False
 
 def draw_listar(state):
@@ -91,3 +95,6 @@ def draw_listar(state):
     if state["item_selecionado"] is not None:
         draw_rectangle_rec(state["remover_Rec"], RED)
         draw_text("Remover", int(state["remover_Rec"].x) + 15, int(state["remover_Rec"].y) + 10, 20, WHITE)
+
+        draw_rectangle_rec(state["editar_Rec"], BLUE)
+        draw_text("Editar", int(state["editar_Rec"].x) + 15, int(state["editar_Rec"].y) + 10, 20, WHITE)

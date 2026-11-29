@@ -36,10 +36,10 @@ def update(indice:int, info:dict):
 
     # Troca os dados de acordo com o dicionario passado como parametro
     for chave, valor in info.items():
-        dados[indice][chave] = info.get(chave, valor)
-
         if chave == "ano":
             dados[indice][chave] = int(info.get(chave, valor))
+        else:
+            dados[indice][chave] = info.get(chave, valor)
 
     # Salva os dados atualizados no arquivo
     with open(ARQUIVO, "w", encoding="utf-8") as arqv:
