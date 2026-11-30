@@ -82,7 +82,6 @@ O sistema não utiliza um banco de dados relacional tradicional (como MySQL ou S
    * Clique nele para deletar o livro.
 
 ## 10. Imagens ou Capturas de Tela
-*(Adicione aqui os prints de tela do seu sistema)*
 
 **Tela Principal (Menu):**
 ![Menu Principal](https://ibb.co/tP4RF66d)
